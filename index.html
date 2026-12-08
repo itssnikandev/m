@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانک جامع سوالات اتحادهای جبری</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --easy: #16a34a;
+            --easy-bg: #dcfce7;
+            --med: #d97706;
+            --med-bg: #fef3c7;
+            --hard: #dc2626;
+            --hard-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.85;
+            padding-bottom: 60px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* پرده محافظ هنگام خروج از تب یا زدن کلیدهای اسکرین‌شات */
+        #privacy-shield {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.97);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            z-index: 99999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #f8fafc;
+            text-align: center;
+            padding: 24px;
+        }
+
+        #privacy-shield h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #38bdf8;
+        }
+
+        #privacy-shield p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            max-width: 420px;
+            margin-bottom: 20px;
+        }
+
+        #privacy-shield button {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        /* واترمارک پویا در پس‌زمینه */
+        #watermark-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9000;
+            opacity: 0.045;
+            background-repeat: repeat;
+        }
+
+        /* جلوگیری از چاپ و ذخیره PDF */
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
+
+        .top-bar {
+            background: var(--primary);
+            color: #fff;
+            padding: 24px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .top-bar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .top-bar h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .top-bar p {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
+
+        .filter-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.1);
+            color: #e2e8f0;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 28px auto 0;
+            padding: 0 16px;
+        }
+
+        .section-block {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card);
+            border-right: 5px solid var(--accent);
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .section-title h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .section-formula {
+            direction: ltr;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 4px 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .q-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+        }
+
+        .q-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-color: #93c5fd;
+        }
+
+        .q-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .q-id {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 2px 12px;
+            border-radius: 6px;
+        }
+
+        .level-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 12px;
+        }
+
+        .level-easy { background: var(--easy-bg); color: var(--easy); }
+        .level-med { background: var(--med-bg); color: var(--med); }
+        .level-hard { background: var(--hard-bg); color: var(--hard); }
+
+        .q-prompt {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .q-math {
+            direction: ltr;
+            text-align: center;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 12px 10px;
+            font-size: 1.1rem;
+            overflow-x: auto;
+        }
+
+        @media (max-width: 650px) {
+            .top-bar {
+                position: static;
+            }
+            .section-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;" ondragstart="return false;" onselectstart="return false;">
+
+<!-- پرده محافظ محتوا -->
+<div id="privacy-shield">
+    <h2>محتوا موقتاً مخفی شد</h2>
+    <p>به دلیل خروج از پنجره فعال یا استفاده از کلیدهای میانبر سیستمی، نمایش سوالات متوقف شده است.</p>
+    <button onclick="unlockScreen()">بازگشت به صفحه سوالات</button>
+</div>
+
+<!-- لایه واترمارک -->
+<div id="watermark-layer"></div>
+
+<header class="top-bar">
+    <div class="top-bar-inner">
+        <div>
+            <h1>بانک جامع سوالات مبحث اتحادها</h1>
+            <p>مجموعه ۵۰ سوال طبقه‌بندی‌شده برای حل کلاسی و تمرین گروهی</p>
+        </div>
+        <nav class="filter-nav">
+            <button class="filter-btn active" onclick="filterSection('all', this)">همه بخش‌ها (۵۰)</button>
+            <button class="filter-btn" onclick="filterSection('sec-1', this)">تشخیص اتحاد</button>
+            <button class="filter-btn" onclick="filterSection('sec-2', this)">مربع دوجمله‌ای</button>
+            <button class="filter-btn" onclick="filterSection('sec-3', this)">مزدوج</button>
+            <button class="filter-btn" onclick="filterSection('sec-4', this)">جمله مشترک</button>
+            <button class="filter-btn" onclick="filterSection('sec-5', this)">مربع سه‌جمله‌ای</button>
+            <button class="filter-btn" onclick="filterSection('sec-6', this)">مکعب دوجمله‌ای</button>
+            <button class="filter-btn" onclick="filterSection('sec-7', this)">ترکیبی و چالشی</button>
+        </nav>
+    </div>
+</header>
+
+<main class="container" id="main-content">
+
+    <!-- بخش ۱ -->
+    <section class="section-block" id="sec-1">
+        <div class="section-title">
+            <h2>بخش اول: تشخیص اتحاد از معادله</h2>
+            <div class="section-formula">LHS = RHS (∀x)</div>
+        </div>
+        <div class="questions-grid">
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">مشخص کنید تساوی زیر اتحاد است یا معادله؟</div>
+                <div class="q-math">$$2(x - 3) + 6 = 2x$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">آیا تساوی روبه‌رو یک اتحاد محسوب می‌شود؟ چرا؟</div>
+                <div class="q-math">$$(x + 4)^2 = x^2 + 16$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">بررسی کنید تساوی زیر اتحاد است یا معادله:</div>
+                <div class="q-math">$$(x - 2)(x + 2) + 4 = x^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">تساوی زیر فقط به ازای چه مقادیری از $x$ برقرار است؟ (اتحاد یا معادله؟)</div>
+                <div class="q-math">$$x^2 - 5x + 6 = 0$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۵</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">مقدار $k$ را طوری بیابید که تساوی زیر به یک اتحاد تبدیل شود:</div>
+                <div class="q-math">$$(2x + 3)^2 = 4x^2 + kx + 9$$</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ۲ -->
+    <section class="section-block" id="sec-2">
+        <div class="section-title">
+            <h2>بخش دوم: اتحاد مربع دوجمله‌ای</h2>
+            <div class="section-formula">(a ± b)² = a² ± 2ab + b²</div>
+        </div>
+        <div class="questions-grid">
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۶</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را به کمک اتحاد مربع دوجمله‌ای بنویسید:</div>
+                <div class="q-math">$$(x + 7)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۷</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">عبارت زیر را بسط دهید:</div>
+                <div class="q-math">$$(3a - 4)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۸</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت رادیکالی زیر را به دست آورید:</div>
+                <div class="q-math">$$(4x + \sqrt{5})^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۹</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را ساده کنید:</div>
+                <div class="q-math">$$\left(2x^2 - \frac{1}{4}\right)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱۰</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را به دست آورید:</div>
+                <div class="q-math">$$(\sqrt{7} - \sqrt{2})^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱۱</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را بنویسید:</div>
+                <div class="q-math">$$(-3x - 5y)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱۲</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">بدون ماشین‌حساب و با اتحاد مربع دوجمله‌ای مقدار عددی زیر را حساب کنید:</div>
+                <div class="q-math">$$(102)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱۳</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">جمله گمشده را طوری بنویسید که عبارت زیر مربع کامل شود:</div>
+                <div class="q-math">$$25x^2 + \square + 9y^2$$</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ۳ -->
+    <section class="section-block" id="sec-3">
+        <div class="section-title">
+            <h2>بخش سوم: اتحاد مزدوج</h2>
+            <div class="section-formula">(a - b)(a + b) = a² - b²</div>
+        </div>
+        <div class="questions-grid">
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱۴</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">حاصل ضرب دو عبارت مزدوج زیر را بنویسید:</div>
+                <div class="q-math">$$(x - 8)(x + 8)$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱۵</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">حاصل عبارت رادیکالی زیر را حساب کنید:</div>
+                <div class="q-math">$$(3 - \sqrt{5})(3 + \sqrt{5})$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱۶</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل ضرب زیر را به کمک اتحاد مزدوج به دست آورید:</div>
+                <div class="q-math">$$\left(4x^2 + \frac{1}{5}\right)\left(4x^2 - \frac{1}{5}\right)$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱۷</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">با دقت به علامت‌ها، حاصل عبارت زیر را بیابید:</div>
+                <div class="q-math">$$(-2a + 3b)(2a + 3b)$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱۸</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را ساده کنید:</div>
+                <div class="q-math">$$(2\sqrt{3} - \sqrt{11})(2\sqrt{3} + \sqrt{11})$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۱۹</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">با استفاده از اتحاد مزدوج حاصل ضرب زیر را سریع محاسبه کنید:</div>
+                <div class="q-math">$$98 \times 102$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲۰</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">حاصل عبارت زنجیره‌ای زیر را به ساده‌ترین شکل بنویسید:</div>
+                <div class="q-math">$$(x - 1)(x + 1)(x^2 + 1)(x^4 + 1)$$</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ۴ -->
+    <section class="section-block" id="sec-4">
+        <div class="section-title">
+            <h2>بخش چهارم: اتحاد یک جمله مشترک</h2>
+            <div class="section-formula">(x + a)(x + b) = x² + (a + b)x + ab</div>
+        </div>
+        <div class="questions-grid">
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲۱</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">حاصل ضرب زیر را با اتحاد جمله مشترک بنویسید:</div>
+                <div class="q-math">$$(x + 4)(x + 6)$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲۲</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را به دست آورید:</div>
+                <div class="q-math">$$(x - 7)(x + 3)$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲۳</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">جمله مشترک را تشخیص داده و حاصل را بنویسید:</div>
+                <div class="q-math">$$(3x - 2)(3x + 5)$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲۴</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل ضرب زیر را به دست آورید:</div>
+                <div class="q-math">$$(5a - 4)(5a - 6)$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲۵</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را ساده کنید:</div>
+                <div class="q-math">$$(x^2 + 8)(x^2 - 3)$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲۶</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">حاصل عبارت کسری زیر را به کمک اتحاد جمله مشترک بنویسید:</div>
+                <div class="q-math">$$\left(2x + \frac{1}{2}\right)\left(2x - \frac{3}{2}\right)$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲۷</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">با استفاده از اتحاد جمله مشترک حاصل ضرب عددی زیر را بیابید:</div>
+                <div class="q-math">$$103 \times 105$$</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ۵ -->
+    <section class="section-block" id="sec-5">
+        <div class="section-title">
+            <h2>بخش پنجم: اتحاد مربع سه‌جمله‌ای</h2>
+            <div class="section-formula">(a + b + c)² = a² + b² + c² + 2ab + 2ac + 2bc</div>
+        </div>
+        <div class="questions-grid">
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲۸</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">عبارت زیر را بسط دهید:</div>
+                <div class="q-math">$$(x + y + 3)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۲۹</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">با توجه به علامت منفی، حاصل عبارت زیر را بنویسید:</div>
+                <div class="q-math">$$(2x + y - 4)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳۰</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را به دست آورید:</div>
+                <div class="q-math">$$(3a - 2b + 1)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳۱</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را به ساده‌ترین شکل بنویسید:</div>
+                <div class="q-math">$$(x^2 - 3x - 2)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳۲</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">اگر $a + b + c = 9$ و $ab + ac + bc = 26$ باشد، مقدار $a^2 + b^2 + c^2$ را بیابید:</div>
+                <div class="q-math">$$a^2 + b^2 + c^2 = ?$$</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ۶ -->
+    <section class="section-block" id="sec-6">
+        <div class="section-title">
+            <h2>بخش ششم: اتحاد مکعب دوجمله‌ای</h2>
+            <div class="section-formula">(a ± b)³ = a³ ± 3a²b + 3ab² ± b³</div>
+        </div>
+        <div class="questions-grid">
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳۳</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را با اتحاد مکعب دوجمله‌ای بنویسید:</div>
+                <div class="q-math">$$(x + 2)^3$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳۴</span><span class="level-tag level-easy">ساده</span></div>
+                <div class="q-prompt">عبارت زیر را بسط دهید:</div>
+                <div class="q-math">$$(x - 3)^3$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳۵</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را به دست آورید:</div>
+                <div class="q-math">$$(2x + 1)^3$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳۶</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را بنویسید:</div>
+                <div class="q-math">$$(3x - 2)^3$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳۷</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت دو متغیره زیر را بسط دهید:</div>
+                <div class="q-math">$$(2a + 3b)^3$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳۸</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را به دست آورید:</div>
+                <div class="q-math">$$\left(x + \frac{1}{x}\right)^3$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۳۹</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">بدون ضرب مستقیم و با اتحاد مکعب دوجمله‌ای حساب کنید:</div>
+                <div class="q-math">$$(11)^3$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴۰</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">مقدار عددی عبارت زیر را به روش هوشمندانه بیابید:</div>
+                <div class="q-math">$$(99)^3$$</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ۷ -->
+    <section class="section-block" id="sec-7">
+        <div class="section-title">
+            <h2>بخش هفتم: سوالات ترکیبی، ساده‌سازی و چالشی</h2>
+            <div class="section-formula">ترکیب تمام اتحادها</div>
+        </div>
+        <div class="questions-grid">
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴۱</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">عبارت زیر را بسط داده و جملات متشابه را ساده کنید:</div>
+                <div class="q-math">$$(x + 3)^2 - (x - 3)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴۲</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را ساده کنید:</div>
+                <div class="q-math">$$(2x - 1)(2x + 1) - (2x - 1)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴۳</span><span class="level-tag level-med">متوسط</span></div>
+                <div class="q-prompt">عبارت زیر را به ساده‌ترین صورت بنویسید:</div>
+                <div class="q-math">$$(x + 4)(x - 2) - (x + 1)^2$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴۴</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">اگر $x + y = 8$ و $xy = 12$ باشد، مقدار $x^2 + y^2$ را به دست آورید:</div>
+                <div class="q-math">$$x^2 + y^2 = ?$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴۵</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">اگر $a - b = 5$ و $ab = 6$ باشد، مقدار $a^2 + b^2$ چند است؟</div>
+                <div class="q-math">$$a^2 + b^2 = ?$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴۶</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">اگر $x + \frac{1}{x} = 4$ باشد، مقدار $x^2 + \frac{1}{x^2}$ را حساب کنید:</div>
+                <div class="q-math">$$x^2 + \frac{1}{x^2} = ?$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴۷</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">اگر $x + y = 5$ و $xy = 4$ باشد، مقدار $x^3 + y^3$ را به دست آورید:</div>
+                <div class="q-math">$$x^3 + y^3 = ?$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴۸</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">حاصل عبارت زیر را به ساده‌ترین شکل بنویسید:</div>
+                <div class="q-math">$$(x + 1)^3 - (x - 1)^3$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۴۹</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">مقدار عددی کسر زیر را بدون ضرب مستقیم و با اتحادها به دست آورید:</div>
+                <div class="q-math">$$\frac{2026^2 - 2024^2}{4050}$$</div>
+            </div>
+            <div class="q-card">
+                <div class="q-card-top"><span class="q-id">سوال ۵۰</span><span class="level-tag level-hard">چالشی</span></div>
+                <div class="q-prompt">عبارت زیر را با ترکیب اتحاد مزدوج و مربع دوجمله‌ای باز کنید:</div>
+                <div class="q-math">$$(x + y + 2)(x + y - 2)$$</div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    function filterSection(sectionId, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const sections = document.querySelectorAll('.section-block');
+        sections.forEach(sec => {
+            if (sectionId === 'all' || sec.id === sectionId) {
+                sec.style.display = 'block';
+            } else {
+                sec.style.display = 'none';
+            }
+        });
+    }
+
+    const shield = document.getElementById('privacy-shield');
+    const mainContent = document.getElementById('main-content');
+
+    function lockScreen() {
+        shield.style.display = 'flex';
+        mainContent.style.filter = 'blur(20px)';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('').catch(() => {});
+        }
+    }
+
+    function unlockScreen() {
+        shield.style.display = 'none';
+        mainContent.style.filter = 'none';
+    }
+
+    // مسدود کردن کلیک راست و کلیدهای میانبر کپی، چاپ، اسکرین‌شات و Inspect
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    document.addEventListener('keydown', function(e) {
+        const key = e.key.toLowerCase();
+        // PrintScreen
+        if (e.key === 'PrintScreen' || e.keyCode === 44) {
+            e.preventDefault();
+            lockScreen();
+        }
+        // Ctrl/Cmd + C, X, A, S, P, U
+        if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'p', 'u'].includes(key)) {
+            e.preventDefault();
+            if (key === 'p' || key === 's') lockScreen();
+        }
+        // Ctrl/Cmd + Shift + S / I / J / C (ابزارهای اسکرین‌شات مرورگر و DevTools)
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['s', 'i', 'j', 'c', '3', '4', '5'].includes(key)) {
+            e.preventDefault();
+            lockScreen();
+        }
+        // Win + Shift + S (Snipping Tool ویندوز)
+        if (e.metaKey && e.shiftKey && key === 's') {
+            e.preventDefault();
+            lockScreen();
+        }
+        // F12
+        if (e.key === 'F12' || e.keyCode === 123) {
+            e.preventDefault();
+        }
+    });
+
+    document.addEventListener('keyup', function(e) {
+        if (e.key === 'PrintScreen' || e.keyCode === 44) {
+            lockScreen();
+        }
+    });
+
+    // مخفی کردن صفحه هنگام خروج فوکوس (باز شدن ابزار اسکرین‌شات یا تغییر برنامه)
+    window.addEventListener('blur', lockScreen);
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            lockScreen();
+        }
+    });
+
+    // ساخت واترمارک پویا با تاریخ و ساعت لحظه‌ای روی صفحه
+    function buildWatermark() {
+        const now = new Date();
+        const stamp = now.toLocaleDateString('fa-IR') + ' - ' + now.toLocaleTimeString('fa-IR', {hour: '2-digit', minute: '2-digit'});
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180">
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+                  fill="#0f172a" font-family="Tahoma, sans-serif" font-size="15" font-weight="bold"
+                  transform="rotate(-24 160 90)">کلاس آنلاین ریاضی | ${stamp}</text>
+        </svg>`;
+        const encoded = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        document.getElementById('watermark-layer').style.backgroundImage = `url("${encoded}")`;
+    }
+    buildWatermark();
+    setInterval(buildWatermark, 60000);
+</script>
+
+</body>
+</html>
